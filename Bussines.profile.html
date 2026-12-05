@@ -1,0 +1,2595 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GENZ-W | Solusi Digital dan Pengembangan Bisnis</title>
+  <meta name="description" content="GENZ-W menghadirkan solusi kreatif, layanan profesional, dan inovasi digital untuk membantu bisnis berkembang.">
+  <meta name="keywords" content="GENZ-W, profil bisnis, layanan digital, perusahaan kreatif, solusi bisnis">
+  <meta name="author" content="GENZ-W">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#e9eef5">
+
+  <!-- Ganti URL berikut dengan domain dan gambar milikmu -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GENZ-W | Solusi Digital dan Pengembangan Bisnis">
+  <meta property="og:description" content="Kenali GENZ-W dan temukan solusi terbaik untuk mengembangkan bisnis Anda.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GENZ-W | Solusi Digital">
+  <meta name="twitter:description" content="Solusi kreatif untuk perkembangan bisnis Anda.">
+  <meta name="twitter:image" content="https://example.com/preview.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%232c5caa'/%3E%3Ctext x='50' y='65' font-size='42' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EGW%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #e9eef5;
+      --surface: #e9eef5;
+      --primary: #315fa8;
+      --primary-dark: #21477f;
+      --text: #202e43;
+      --muted: #78869a;
+      --shadow-dark: #c5ccd5;
+      --shadow-light: #ffffff;
+      --radius: 22px;
+      --transition: .3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    a { text-decoration: none; color: inherit; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1140px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 95px 0;
+      scroll-margin-top: 85px;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 40px);
+      line-height: 1.25;
+      margin: 12px 0;
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .gradient-text {
+      color: var(--primary);
+    }
+
+    .neu {
+      background: var(--surface);
+      box-shadow: 7px 7px 16px var(--shadow-dark),
+                  -7px -7px 16px var(--shadow-light);
+    }
+
+    .neu-inset {
+      background: var(--surface);
+      box-shadow: inset 5px 5px 10px var(--shadow-dark),
+                  inset -5px -5px 10px var(--shadow-light);
+    }
+
+    .btn {
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 23px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 5px 5px 12px #bdc5d0,
+                  -4px -4px 10px white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+    }
+
+    .btn-soft {
+      color: var(--primary);
+      box-shadow: 5px 5px 12px var(--shadow-dark),
+                  -5px -5px 12px white;
+    }
+
+    .btn-soft:hover {
+      transform: translateY(-3px);
+      color: var(--primary-dark);
+    }
+
+    /* PRELOADER */
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      transition: .6s;
+    }
+
+    #preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-content { text-align: center; }
+
+    .loader-logo {
+      width: 75px;
+      height: 75px;
+      display: grid;
+      place-items: center;
+      margin: auto auto 20px;
+      border-radius: 22px;
+      color: white;
+      background: var(--primary);
+      font-size: 24px;
+      font-weight: 900;
+      animation: pulse 1s infinite alternate;
+    }
+
+    .loader-line {
+      height: 4px;
+      width: 150px;
+      border-radius: 10px;
+      background: #ccd5e1;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .loader-line::after {
+      content: "";
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: var(--primary);
+      animation: loading 1s infinite;
+    }
+
+    @keyframes loading {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(230%); }
+    }
+
+    @keyframes pulse {
+      to { transform: scale(1.08); }
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 17px 0;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 10px 0;
+      background: rgba(233, 238, 245, .94);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 5px 20px rgba(40, 55, 75, .08);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand-icon {
+      height: 42px;
+      width: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--primary);
+      font-size: 15px;
+      box-shadow: 4px 4px 9px #c1c9d3;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      color: var(--primary);
+      background: transparent;
+      font-size: 23px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 750px;
+      padding: 155px 0 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 350px;
+      height: 350px;
+      background: rgba(65, 112, 180, .08);
+      top: 80px;
+      right: -130px;
+    }
+
+    .hero::after {
+      width: 250px;
+      height: 250px;
+      background: rgba(255,255,255,.65);
+      bottom: -100px;
+      left: -100px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 15px;
+      border-radius: 30px;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 23px;
+    }
+
+    .hero-tag i { font-size: 12px; }
+
+    .hero h1 {
+      font-size: clamp(37px, 5vw, 62px);
+      line-height: 1.13;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero-description {
+      max-width: 490px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-note {
+      margin-top: 27px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .hero-note i {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    .hero-visual {
+      min-height: 410px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-main {
+      width: min(100%, 410px);
+      height: 350px;
+      border-radius: 35px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-circle {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #3d75c5, #21477f);
+      color: white;
+      font-size: 72px;
+      box-shadow: 15px 15px 30px #c1c9d3,
+                  -10px -10px 25px white;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .visual-circle::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 1px dashed rgba(49,95,168,.5);
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+    }
+
+    .floating-card {
+      position: absolute;
+      padding: 15px 18px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 11px;
+      font-weight: 800;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-card i {
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .floating-card.one { top: 35px; left: -10px; }
+    .floating-card.two { right: -10px; bottom: 45px; animation-delay: 1s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 400px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 22px;
+    }
+
+    .about-image-placeholder {
+      font-size: 110px;
+      color: var(--primary);
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      padding: 15px 20px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .about-content h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.3;
+      margin: 12px 0 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .point {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .point i { color: var(--primary); }
+
+    /* VISION MISSION */
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .vm-card {
+      padding: 30px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .vm-card:hover { transform: translateY(-7px); }
+
+    .vm-icon {
+      height: 55px;
+      width: 55px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 22px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .vm-card h3 { margin-bottom: 10px; }
+    .vm-card p { color: var(--muted); font-size: 13px; }
+
+    /* SERVICES */
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .service-card {
+      border-radius: 22px;
+      padding: 30px 25px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-9px);
+      box-shadow: 10px 10px 22px #bbc5d1,
+                  -10px -10px 22px white;
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 23px;
+      margin-bottom: 23px;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 60px;
+      margin-bottom: 18px;
+    }
+
+    .text-link {
+      border: 0;
+      background: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .text-link i { margin-left: 6px; }
+
+    /* WHY US */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 25px 15px;
+      border-radius: 20px;
+      transition: .3s;
+    }
+
+    .why-card:hover { transform: translateY(-7px); }
+
+    .why-card i {
+      font-size: 27px;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .why-card h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .why-card p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* STATS */
+
+    .stats {
+      background: var(--primary);
+      color: white;
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .stat-item p {
+      font-size: 12px;
+      opacity: .8;
+    }
+
+    .stats-note {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 10px;
+      opacity: .7;
+    }
+
+    /* PORTFOLIO */
+
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      border: 0;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 10px 19px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 4px 4px 9px var(--shadow-dark),
+                  -4px -4px 9px white;
+      transition: .3s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .portfolio-card {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .portfolio-card.hide { display: none; }
+
+    .portfolio-image {
+      height: 210px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 55px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #315fa8, #7ba2d6);
+    }
+
+    .portfolio-card:nth-child(2) .portfolio-image {
+      background: linear-gradient(135deg, #33465d, #7894ae);
+    }
+
+    .portfolio-card:nth-child(3) .portfolio-image {
+      background: linear-gradient(135deg, #4a70a6, #a2badb);
+    }
+
+    .portfolio-card:nth-child(4) .portfolio-image {
+      background: linear-gradient(135deg, #344c76, #7199c8);
+    }
+
+    .portfolio-card:nth-child(5) .portfolio-image {
+      background: linear-gradient(135deg, #56718e, #a1b7cf);
+    }
+
+    .portfolio-card:nth-child(6) .portfolio-image {
+      background: linear-gradient(135deg, #365d93, #91aed2);
+    }
+
+    .portfolio-image i {
+      transition: .5s;
+    }
+
+    .portfolio-card:hover .portfolio-image i {
+      transform: scale(1.2) rotate(-8deg);
+    }
+
+    .portfolio-info { padding: 20px; }
+
+    .portfolio-info small {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .portfolio-info h3 {
+      margin: 5px 0 10px;
+      font-size: 16px;
+    }
+
+    .portfolio-info button {
+      border: 0;
+      background: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    /* PROCESS */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-card {
+      padding: 24px 18px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .process-number {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 15px;
+      background: var(--primary);
+      color: white;
+      font-weight: 900;
+    }
+
+    .process-card h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* TEAM */
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .team-card {
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .team-avatar {
+      height: 105px;
+      width: 105px;
+      margin: 0 auto 17px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 38px;
+      box-shadow: inset 5px 5px 10px var(--shadow-dark),
+                  inset -5px -5px 10px white;
+    }
+
+    .team-card h3 { font-size: 15px; }
+    .team-card p { color: var(--muted); font-size: 11px; }
+
+    /* TESTIMONIAL */
+
+    .testimonial-wrap {
+      max-width: 760px;
+      margin: auto;
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+    }
+
+    .testimonial-stars {
+      color: #d49b32;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+    .testimonial-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .testimonial-author small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .testimonial-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .circle-btn {
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: var(--primary);
+    }
+
+    /* FAQ */
+
+    .faq-container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      margin-bottom: 14px;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 19px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 13px;
+      gap: 15px;
+    }
+
+    .faq-question i {
+      color: var(--primary);
+      transition: .3s;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .faq-answer p {
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 35px;
+    }
+
+    .contact-info {
+      padding: 30px;
+      border-radius: 22px;
+    }
+
+    .contact-info h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .contact-info > p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin: 22px 0;
+    }
+
+    .contact-detail i {
+      height: 42px;
+      width: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--primary);
+    }
+
+    .contact-detail strong {
+      font-size: 12px;
+      display: block;
+    }
+
+    .contact-detail span {
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-form {
+      padding: 30px;
+      border-radius: 22px;
+    }
+
+    .contact-form h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group { margin-bottom: 17px; }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 0;
+      outline: 0;
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                  inset -4px -4px 8px white;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-control:focus {
+      box-shadow: inset 3px 3px 7px var(--shadow-dark),
+                  inset -3px -3px 7px white,
+                  0 0 0 2px rgba(49,95,168,.2);
+    }
+
+    /* MAP */
+
+    .map-placeholder {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 18px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    .map-placeholder i {
+      font-size: 32px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .map-placeholder p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* CTA */
+
+    .cta-section { padding: 35px 0 90px; }
+
+    .cta-box {
+      padding: 55px 25px;
+      border-radius: 28px;
+      background: linear-gradient(130deg, #315fa8, #24477b);
+      color: white;
+      text-align: center;
+      box-shadow: 10px 10px 22px #c0c9d4,
+                  -7px -7px 18px white;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(25px, 4vw, 37px);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      font-size: 13px;
+      opacity: .85;
+      margin-bottom: 25px;
+    }
+
+    .cta-box .btn {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #dfe6ef;
+      padding: 65px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 18px 0;
+      max-width: 280px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-links a {
+      width: 37px;
+      height: 37px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      transition: .3s;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 11px 0;
+      transition: .3s;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(100,120,145,.17);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* MODAL */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(22, 35, 54, .55);
+      backdrop-filter: blur(7px);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      width: min(480px, 100%);
+      padding: 30px;
+      border-radius: 22px;
+      position: relative;
+      transform: translateY(25px) scale(.96);
+      transition: .3s;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal.show .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .modal-icon {
+      height: 55px;
+      width: 55px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      border-radius: 15px;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .modal-content h3 { margin-bottom: 10px; }
+    .modal-content p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* WELCOME POPUP */
+
+    .welcome-modal .modal-content {
+      text-align: center;
+      padding: 40px 30px;
+    }
+
+    .welcome-icon {
+      width: 75px;
+      height: 75px;
+      border-radius: 23px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      background: var(--primary);
+      color: white;
+      font-size: 28px;
+    }
+
+    /* TOAST */
+
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translate(-50%, 100px);
+      opacity: 0;
+      z-index: 5000;
+      padding: 13px 20px;
+      border-radius: 13px;
+      background: #243b5b;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .4s;
+      width: max-content;
+      max-width: 90%;
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* SCROLL EFFECTS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: .8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #backTop {
+      position: fixed;
+      bottom: 25px;
+      right: 22px;
+      z-index: 900;
+      width: 43px;
+      height: 43px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--primary);
+      color: white;
+      box-shadow: 4px 4px 12px #bdc5d0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: .3s;
+    }
+
+    #backTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* WHATSAPP FLOAT */
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      left: 22px;
+      z-index: 900;
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      background: #1eaa68;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      box-shadow: 4px 5px 12px rgba(20,100,65,.25);
+      transition: .3s;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 11px; }
+      .hero-grid { gap: 25px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 72px 0; }
+
+      .menu-btn { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        width: 90%;
+        padding: 20px;
+        border-radius: 18px;
+        background: var(--bg);
+        box-shadow: 7px 7px 18px var(--shadow-dark),
+                    -7px -7px 18px white;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 8px;
+        font-size: 13px;
+      }
+
+      .navbar > .btn { display: none; }
+
+      .hero {
+        min-height: auto;
+        padding: 125px 0 65px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid { gap: 35px; }
+      .hero-visual { min-height: 330px; }
+
+      .visual-main {
+        height: 285px;
+        max-width: 340px;
+      }
+
+      .visual-circle {
+        height: 165px;
+        width: 165px;
+        font-size: 55px;
+      }
+
+      .visual-circle::after {
+        height: 205px;
+        width: 205px;
+      }
+
+      .floating-card.one { left: 0; }
+      .floating-card.two { right: 0; }
+
+      .about-grid { gap: 35px; }
+      .about-image, .about-image img { min-height: 280px; height: 280px; }
+
+      .portfolio-grid,
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: 91%; }
+      .hero h1 { font-size: 39px; }
+      .hero-description { font-size: 13px; }
+      .hero-actions .btn { flex: 1; padding: 12px 10px; }
+      .service-grid,
+      .portfolio-grid,
+      .team-grid,
+      .vm-grid { grid-template-columns: 1fr; }
+
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-points { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px 15px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .testimonial-wrap { padding: 25px 18px; }
+      .testimonial-text { font-size: 14px; }
+      .contact-info, .contact-form { padding: 23px 18px; }
+      .floating-card { padding: 11px; font-size: 9px; }
+      .floating-card i { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "GENZ-W",
+    "description": "Solusi kreatif dan pengembangan bisnis.",
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.png"
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="loader-content">
+      <div class="loader-logo">GW</div>
+      <strong>GENZ-W</strong>
+      <div class="loader-line"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header id="header">
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        <span class="brand-icon">GW</span>
+        GENZ-W
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#team">Tim</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-primary">Hubungi Kami <i class="fas fa-arrow-right"></i></a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-tag neu">
+            <i class="fas fa-circle-check"></i>
+            MITRA KREATIF UNTUK MASA DEPAN
+          </div>
+
+          <h1>
+            Kembangkan Bisnis Anda Bersama
+            <span>GENZ-W.</span>
+          </h1>
+
+          <p class="hero-description">
+            Kami menghadirkan ide, kreativitas, dan solusi inovatif
+            untuk membantu bisnis Anda berkembang dan menciptakan
+            peluang baru di era digital.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">
+              Jelajahi Layanan <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#about" class="btn btn-soft">
+              Pelajari Kami
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <i class="fas fa-shield-halved"></i>
+            Mengutamakan kualitas, kreativitas, dan kepuasan pelanggan.
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-main neu">
+            <div class="visual-circle">
+              <i class="fas fa-terminal"></i>
+            </div>
+          </div>
+
+          <div class="floating-card one neu">
+            <i class="fas fa-chart-line"></i>
+            <span>Inovasi Bisnis</span>
+          </div>
+
+          <div class="floating-card two neu">
+            <i class="fas fa-rocket"></i>
+            <span>Ide Tanpa Batas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image neu reveal">
+          <div class="about-image-placeholder">
+            <i class="fas fa-layer-group "></i>
+          </div>
+          <div class="about-badge neu">
+            Kreativitas & Inovasi
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="eyebrow">Tentang GENZ-W</span>
+          <h2>Membangun Ide Menjadi <span class="gradient-text">Peluang Nyata.</span></h2>
+
+          <p>
+            GENZ-W merupakan brand bisnis kreatif yang berfokus pada
+            pengembangan solusi, pelayanan, dan inovasi untuk mendukung
+            kebutuhan pelanggan.
+          </p>
+
+          <p>
+            Kami percaya bahwa setiap bisnis memiliki potensi untuk
+            berkembang. Dengan pendekatan yang kreatif dan strategi
+            yang tepat, potensi tersebut dapat menjadi peluang yang bernilai.
+          </p>
+
+          <div class="about-points">
+            <div class="point"><i class="fas fa-check-circle"></i> Berorientasi pada pelanggan</div>
+            <div class="point"><i class="fas fa-check-circle"></i> Kreatif dan inovatif</div>
+            <div class="point"><i class="fas fa-check-circle"></i> Pelayanan profesional</div>
+            <div class="point"><i class="fas fa-check-circle"></i> Mengutamakan kualitas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISI MISI -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Arah dan Tujuan</span>
+          <h2>Visi & <span class="gradient-text">Misi Kami</span></h2>
+          <p>Landasan yang menjadi pedoman kami dalam memberikan pelayanan.</p>
+        </div>
+
+        <div class="vm-grid">
+          <div class="vm-card neu reveal">
+            <div class="vm-icon neu"><i class="fas fa-eye"></i></div>
+            <h3>Visi Kami</h3>
+            <p>
+              Menjadi brand kreatif yang mampu memberikan solusi
+              berkualitas, membangun kepercayaan, serta menciptakan
+              nilai positif bagi pelanggan dan lingkungan bisnis.
+            </p>
+          </div>
+
+          <div class="vm-card neu reveal">
+            <div class="vm-icon neu"><i class="fas fa-bullseye"></i></div>
+            <h3>Misi Kami</h3>
+            <p>
+              Menghadirkan layanan yang inovatif, menjaga kualitas,
+              memahami kebutuhan pelanggan, dan terus berkembang
+              mengikuti perubahan zaman.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Apa yang Kami Tawarkan</span>
+          <h2>Layanan <span class="gradient-text">Kami</span></h2>
+          <p>Berbagai solusi yang dapat disesuaikan dengan kebutuhan Anda.</p>
+        </div>
+
+        <div class="service-grid">
+          <div class="service-card neu reveal">
+            <div class="service-icon neu"><i class="fas fa-laptop-code"></i></div>
+            <h3>Solusi Digital</h3>
+            <p>Pengembangan solusi digital untuk mendukung kebutuhan dan aktivitas bisnis.</p>
+            <button class="text-link" data-service="digital">Selengkapnya <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="service-card neu reveal">
+            <div class="service-icon neu"><i class="fas fa-palette"></i></div>
+            <h3>Kreativitas Desain</h3>
+            <p>Konsep visual yang menarik untuk membangun identitas dan citra brand.</p>
+            <button class="text-link" data-service="design">Selengkapnya <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="service-card neu reveal">
+            <div class="service-icon neu"><i class="fas fa-bullhorn"></i></div>
+            <h3>Strategi Pemasaran</h3>
+            <p>Pendekatan pemasaran untuk membantu memperkenalkan produk dan layanan.</p>
+            <button class="text-link" data-service="marketing">Selengkapnya <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="service-card neu reveal">
+            <div class="service-icon neu"><i class="fas fa-chart-pie"></i></div>
+            <h3>Konsultasi Bisnis</h3>
+            <p>Diskusi dan ide untuk membantu menentukan arah pengembangan bisnis.</p>
+            <button class="text-link" data-service="consulting">Selengkapnya <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="service-card neu reveal">
+            <div class="service-icon neu"><i class="fas fa-camera"></i></div>
+            <h3>Konten Kreatif</h3>
+            <p>Pengembangan konsep konten untuk kebutuhan komunikasi brand.</p>
+            <button class="text-link" data-service="content">Selengkapnya <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="service-card neu reveal">
+            <div class="service-icon neu"><i class="fas fa-headset"></i></div>
+            <h3>Dukungan Pelanggan</h3>
+            <p>Komunikasi dan pendampingan untuk memahami kebutuhan pelanggan.</p>
+            <button class="text-link" data-service="support">Selengkapnya <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Keunggulan Kami</span>
+          <h2>Mengapa Memilih <span class="gradient-text">GENZ-W?</span></h2>
+          <p>Komitmen kami untuk menghadirkan pengalaman yang lebih baik.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card neu reveal">
+            <i class="fas fa-gem"></i>
+            <h3>Berorientasi Kualitas</h3>
+            <p>Memperhatikan kualitas dalam setiap proses pelayanan.</p>
+          </div>
+
+          <div class="why-card neu reveal">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Ide Kreatif</h3>
+            <p>Mengembangkan gagasan yang relevan dan inovatif.</p>
+          </div>
+
+          <div class="why-card neu reveal">
+            <i class="fas fa-handshake"></i>
+            <h3>Komunikatif</h3>
+            <p>Mengutamakan komunikasi yang jelas dan terbuka.</p>
+          </div>
+
+          <div class="why-card neu reveal">
+            <i class="fas fa-user-check"></i>
+            <h3>Fokus Pelanggan</h3>
+            <p>Memahami kebutuhan sebelum menentukan solusi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <h3 data-count="6">0</h3>
+            <p>Kategori Layanan</p>
+          </div>
+          <div class="stat-item reveal">
+            <h3 data-count="4">0</h3>
+            <p>Nilai Utama</p>
+          </div>
+          <div class="stat-item reveal">
+            <h3 data-count="100">0</h3>
+            <p>Persen Komitmen</p>
+          </div>
+          <div class="stat-item reveal">
+            <h3 data-count="1">0</h3>
+            <p>Tujuan: Kepuasan</p>
+          </div>
+        </div>
+        <p class="stats-note">Angka di atas merupakan ilustrasi tampilan, bukan statistik pencapaian aktual.</p>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Karya dan Inspirasi</span>
+          <h2>Portofolio <span class="gradient-text">Kami</span></h2>
+          <p>Contoh konsep proyek yang menggambarkan berbagai kebutuhan bisnis.</p>
+        </div>
+
+        <div class="filter-buttons reveal">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="digital">Digital</button>
+          <button class="filter-btn" data-filter="design">Desain</button>
+          <button class="filter-btn" data-filter="business">Bisnis</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <div class="portfolio-card neu reveal" data-category="digital">
+            <div class="portfolio-image"><i class="fas fa-desktop"></i></div>
+            <div class="portfolio-info">
+              <small>DIGITAL</small>
+              <h3>Website Bisnis</h3>
+              <button data-project="website">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="portfolio-card neu reveal" data-category="design">
+            <div class="portfolio-image"><i class="fas fa-pen-nib"></i></div>
+            <div class="portfolio-info">
+              <small>DESAIN</small>
+              <h3>Identitas Visual</h3>
+              <button data-project="identity">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="portfolio-card neu reveal" data-category="business">
+            <div class="portfolio-image"><i class="fas fa-store"></i></div>
+            <div class="portfolio-info">
+              <small>BISNIS</small>
+              <h3>Konsep Toko Online</h3>
+              <button data-project="store">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="portfolio-card neu reveal" data-category="digital">
+            <div class="portfolio-image"><i class="fas fa-mobile-screen"></i></div>
+            <div class="portfolio-info">
+              <small>DIGITAL</small>
+              <h3>Aplikasi Digital</h3>
+              <button data-project="app">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="portfolio-card neu reveal" data-category="design">
+            <div class="portfolio-image"><i class="fas fa-images"></i></div>
+            <div class="portfolio-info">
+              <small>DESAIN</small>
+              <h3>Konten Promosi</h3>
+              <button data-project="promotion">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="portfolio-card neu reveal" data-category="business">
+            <div class="portfolio-image"><i class="fas fa-chart-column"></i></div>
+            <div class="portfolio-info">
+              <small>BISNIS</small>
+              <h3>Strategi Brand</h3>
+              <button data-project="brand">Lihat Detail <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:10px;margin-top:20px;">
+          Seluruh item portofolio merupakan contoh konsep untuk demo website.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Alur Pelayanan</span>
+          <h2>Bagaimana Kami <span class="gradient-text">Bekerja?</span></h2>
+          <p>Proses sederhana untuk membantu kebutuhan Anda.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card neu reveal">
+            <div class="process-number">01</div>
+            <h3>Konsultasi</h3>
+            <p>Mendengarkan kebutuhan dan tujuan Anda.</p>
+          </div>
+          <div class="process-card neu reveal">
+            <div class="process-number">02</div>
+            <h3>Perencanaan</h3>
+            <p>Menyusun konsep dan menentukan solusi.</p>
+          </div>
+          <div class="process-card neu reveal">
+            <div class="process-number">03</div>
+            <h3>Pengerjaan</h3>
+            <p>Melaksanakan proses sesuai kesepakatan.</p>
+          </div>
+          <div class="process-card neu reveal">
+            <div class="process-number">04</div>
+            <h3>Evaluasi</h3>
+            <p>Meninjau hasil dan melakukan penyempurnaan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Orang di Balik Brand</span>
+          <h2>Kenali <span class="gradient-text">Tim Kami</span></h2>
+          <p>Orang-orang yang berkontribusi dalam perjalanan GENZ-W.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card neu reveal">
+            <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+            <h3>idzhar</h3>
+            <p>Pendiri & Pengelola</p>
+          </div>
+        
+          <div class="team-card neu reveal">
+            <div class="team-avatar"><i class="fas fa-laptop-code"></i></div>
+            <h3>idzhar</h3>
+            <p>Tim Pengembangan & kreativitas</p>
+          </div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:10px;margin-top:18px;">
+          
+        </p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Cerita Pelanggan</span>
+          <h2>Ulasan dan <span class="gradient-text">Apresiasi</span></h2>
+          <p>Contoh tampilan bagian testimoni pelanggan.</p>
+        </div>
+
+        <div class="testimonial-wrap neu reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text" id="testimonialText">
+            "Komunikasi yang baik dan konsep yang menarik menjadi bagian penting dalam pengalaman bekerja sama."
+          </p>
+          <div class="testimonial-author" id="testimonialAuthor">
+            Pelanggan1
+            <small>j***l</small>
+          </div>
+          <div class="testimonial-controls">
+            <button class="circle-btn neu" id="prevTestimonial" aria-label="Testimoni sebelumnya"><i class="fas fa-arrow-left"></i></button>
+            <button class="circle-btn neu" id="nextTestimonial" aria-label="Testimoni berikutnya"><i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Pusat Informasi</span>
+          <h2>Pertanyaan <span class="gradient-text">Umum</span></h2>
+          <p>Temukan jawaban untuk beberapa pertanyaan yang sering diajukan.</p>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-item neu reveal">
+            <button class="faq-question">
+              Apa itu GENZ-W?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>GENZ-W merupakan brand bisnis kreatif yang menawarkan berbagai konsep layanan dan solusi untuk mendukung kebutuhan pelanggan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item neu reveal">
+            <button class="faq-question">
+              Layanan apa saja yang tersedia?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Kami menampilkan kategori solusi digital, desain kreatif, pemasaran, konsultasi bisnis, konten kreatif, dan dukungan pelanggan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item neu reveal">
+            <button class="faq-question">
+              Bagaimana cara berkonsultasi?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Anda dapat menghubungi kami melalui tombol WhatsApp atau mengirimkan pesan melalui formulir kontak.</p>
+            </div>
+          </div>
+
+          <div class="faq-item neu reveal">
+            <button class="faq-question">
+              Apakah layanan dapat disesuaikan?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Konsep layanan dapat dibicarakan terlebih dahulu agar sesuai dengan kebutuhan dan tujuan pelanggan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item neu reveal">
+            <button class="faq-question">
+              Bagaimana cara mengetahui informasi lebih lanjut?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Silakan hubungi tim GENZ-W melalui informasi kontak yang tersedia pada website ini.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Mari Terhubung</span>
+          <h2>Hubungi <span class="gradient-text">Kami</span></h2>
+          <p>Punya pertanyaan atau ide menarik? Mari mulai percakapan.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info neu reveal">
+            <h3>Informasi Kontak</h3>
+            <p>Hubungi kami melalui informasi berikut untuk mendapatkan informasi lebih lanjut.</p>
+
+            <!-- Ganti data kontak di bawah -->
+            <div class="contact-detail">
+              <i class="fas fa-envelope neu"></i>
+              <div>
+                <strong>Email</strong>
+                <span>diwebsiteinaja@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <i class="fas fa-phone neu"></i>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>+62 858-1157-0814</span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <i class="fas fa-location-dot neu"></i>
+              <div>
+                <strong>Lokasi</strong>
+                <span>Indonesia</span>
+              </div>
+            </div>
+
+            <div class="map-placeholder neu">
+              <div>
+                <i class="fas fa-map-location-dot"></i>
+                <p>Lokasi bisnis.</p>
+                <p>-</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form neu reveal" id="contactForm">
+            <h3>Kirim Pesan</h3>
+
+            <div class="form-group">
+              <label for="name">Nama Lengkap</label>
+              <input class="form-control" id="name" type="text" placeholder="Masukkan nama Anda" required maxlength="80">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Alamat Email</label>
+              <input class="form-control" id="email" type="email" placeholder="nama@email.com" required maxlength="120">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subjek Pesan</label>
+              <select class="form-control" id="subject" required>
+                <option value="">Pilih keperluan</option>
+                <option>Konsultasi layanan</option>
+                <option>Kerja sama</option>
+                <option>Informasi bisnis</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Pesan Anda</label>
+              <textarea class="form-control" id="message" placeholder="Tuliskan pesan Anda..." required maxlength="1000"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;">
+              Kirim Melalui WhatsApp <i class="fab fa-whatsapp"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Siap Mengembangkan Ide Anda?</h2>
+          <p>Mari diskusikan kebutuhan dan peluang baru bersama GENZ-W.</p>
+          <a href="#contact" class="btn">
+            Mulai Konsultasi <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <span class="brand-icon">GW</span>
+            GENZ-W
+          </a>
+          <p>
+            Menghadirkan kreativitas, ide, dan solusi untuk mendukung
+            perkembangan bisnis di era modern.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="#home">Beranda</a>
+          <a href="#about">Tentang Kami</a>
+          <a href="#services">Layanan</a>
+          <a href="#portfolio">Portofolio</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informasi</h4>
+          <a href="#team">Tim Kami</a>
+          <a href="#faq">Pertanyaan Umum</a>
+          <a href="#contact">Kontak</a>
+          <a href="#home" id="privacyLink">Kebijakan Privasi</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hubungi</h4>
+          <a href="#contact">Informasi Kontak</a>
+          <a href="#contact">Konsultasi</a>
+          <a href="#contact">Kerja Sama</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> GENZ-W. Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <!-- WELCOME POPUP -->
+  <div class="modal welcome-modal" id="welcomeModal">
+    <div class="modal-content neu">
+      <button class="modal-close" data-close aria-label="Tutup">&times;</button>
+      <div class="welcome-icon"><i class="fas fa-handshake"></i></div>
+      <span class="eyebrow">SELAMAT DATANG</span>
+      <h3 style="font-size:23px;margin:12px 0;">Halo, Selamat Datang!</h3>
+      <p>Terima kasih telah mengunjungi GENZ-W. Jelajahi berbagai informasi dan temukan solusi yang sesuai dengan kebutuhan Anda.</p>
+      <button class="btn btn-primary" id="welcomeClose">Jelajahi Website <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal" id="detailModal">
+    <div class="modal-content neu">
+      <button class="modal-close" data-close aria-label="Tutup">&times;</button>
+      <div class="modal-icon neu"><i class="fas fa-lightbulb" id="detailIcon"></i></div>
+      <h3 id="detailTitle">Detail</h3>
+      <p id="detailDescription"></p>
+      <a href="#contact" class="btn btn-primary" id="detailContact">
+        Hubungi Kami <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal" id="privacyModal">
+    <div class="modal-content neu">
+      <button class="modal-close" data-close aria-label="Tutup">&times;</button>
+      <div class="modal-icon neu"><i class="fas fa-shield-halved"></i></div>
+      <h3>Kebijakan Privasi</h3>
+      <p>Website GENZ-W ini tidak menggunakan database atau menyimpan data formulir pada server. Data yang dimasukkan ke formulir hanya digunakan untuk menyusun pesan WhatsApp setelah pengguna menekan tombol kirim. Pastikan Anda hanya mengirimkan informasi yang diperlukan.</p>
+      <button class="btn btn-primary" data-close>Tutup</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"><i class="fas fa-check-circle"></i> Berhasil!</div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="whatsapp-float" id="floatingWA" href="#" target="_blank" rel="noopener" aria-label="Hubungi WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- BACK TO TOP -->
+  <button id="backTop" aria-label="Kembali ke atas">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    /* =====================================
+       KONFIGURASI GENZ-W
+    ===================================== */
+
+    const CONFIG = {
+      // Ganti dengan nomor WhatsApp bisnis.
+      // Gunakan kode negara tanpa tanda + atau spasi.
+      whatsapp: "6285811570814"
+    };
+
+    /* =====================================
+       PRELOADER
+    ===================================== */
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+
+        if (!sessionStorage.getItem("genzwWelcomeShown")) {
+          setTimeout(() => {
+            openModal("welcomeModal");
+            sessionStorage.setItem("genzwWelcomeShown", "true");
+          }, 700);
+        }
+      }, 700);
+    });
+
+    /* =====================================
+       NAVBAR
+    ===================================== */
+
+    const header = document.getElementById("header");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.innerHTML = navLinks.classList.contains("open")
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+      document.getElementById("backTop").classList.toggle("show", window.scrollY > 400);
+    });
+
+    /* =====================================
+       SCROLL REVEAL
+    ===================================== */
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    /* =====================================
+       BACK TO TOP
+    ===================================== */
+
+    document.getElementById("backTop").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* =====================================
+       TOAST NOTIFICATION
+    ===================================== */
+
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.innerHTML = '<i class="fas fa-check-circle"></i> ' + message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    /* =====================================
+       MODAL SYSTEM
+    ===================================== */
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+
+      modal.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("show");
+
+      if (!document.querySelector(".modal.show")) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        const modal = button.closest(".modal");
+        if (modal) closeModal(modal);
+      });
+    });
+
+    document.querySelectorAll(".modal").forEach(modal => {
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal(modal);
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal.show").forEach(closeModal);
+      }
+    });
+
+    document.getElementById("welcomeClose").addEventListener("click", () => {
+      closeModal(document.getElementById("welcomeModal"));
+    });
+
+    /* =====================================
+       SERVICE DETAILS
+    ===================================== */
+
+    const serviceData = {
+      digital: {
+        icon: "fa-laptop-code",
+        title: "Solusi Digital",
+        description: "Solusi digital membantu kebutuhan bisnis melalui pemanfaatan teknologi. Konsep layanan dapat mencakup pengembangan website, platform digital, dan kebutuhan teknologi lainnya."
+      },
+      design: {
+        icon: "fa-palette",
+        title: "Kreativitas Desain",
+        description: "Pengembangan identitas visual, konsep desain, dan tampilan kreatif untuk membantu brand memiliki karakter yang konsisten dan mudah dikenali."
+      },
+      marketing: {
+        icon: "fa-bullhorn",
+        title: "Strategi Pemasaran",
+        description: "Perencanaan komunikasi pemasaran dan pengembangan ide promosi yang disesuaikan dengan karakter produk, target pelanggan, dan tujuan bisnis."
+      },
+      consulting: {
+        icon: "fa-chart-pie",
+        title: "Konsultasi Bisnis",
+        description: "Diskusi mengenai kebutuhan bisnis, identifikasi peluang, dan penyusunan ide pengembangan berdasarkan tujuan yang ingin dicapai."
+      },
+      content: {
+        icon: "fa-camera",
+        title: "Konten Kreatif",
+        description: "Pengembangan konsep konten visual dan komunikasi untuk membantu bisnis menyampaikan informasi kepada audiens."
+      },
+      support: {
+        icon: "fa-headset",
+        title: "Dukungan Pelanggan",
+        description: "Komunikasi dan pendampingan untuk membantu pelanggan memperoleh informasi yang dibutuhkan mengenai layanan."
+      }
+    };
+
+    document.querySelectorAll("[data-service]").forEach(button => {
+      button.addEventListener("click", () => {
+        const data = serviceData[button.dataset.service];
+
+        document.getElementById("detailIcon").className = "fas " + data.icon;
+        document.getElementById("detailTitle").textContent = data.title;
+        document.getElementById("detailDescription").textContent = data.description;
+
+        openModal("detailModal");
+      });
+    });
+
+    document.getElementById("detailContact").addEventListener("click", () => {
+      closeModal(document.getElementById("detailModal"));
+    });
+
+    /* =====================================
+       PORTFOLIO FILTER
+    ===================================== */
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const portfolioCards = document.querySelectorAll(".portfolio-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        portfolioCards.forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hide", !match);
+        });
+      });
+    });
+
+    /* =====================================
+       PORTFOLIO DETAILS
+    ===================================== */
+
+    const projectData = {
+      website: {
+        title: "Website Bisnis",
+        icon: "fa-desktop",
+        description: "Konsep website profil bisnis yang berisi informasi perusahaan, layanan, portofolio, dan kontak. Cocok sebagai referensi tampilan website profesional."
+      },
+      identity: {
+        title: "Identitas Visual",
+        icon: "fa-pen-nib",
+        description: "Konsep visual untuk membantu membangun karakter brand melalui pemilihan warna, tipografi, dan elemen desain."
+      },
+      store: {
+        title: "Konsep Toko Online",
+        icon: "fa-store",
+        description: "Contoh konsep toko online dengan katalog produk, informasi produk, dan alur komunikasi pelanggan."
+      },
+      app: {
+        title: "Aplikasi Digital",
+        icon: "fa-mobile-screen",
+        description: "Konsep antarmuka aplikasi digital dengan fokus pada kemudahan penggunaan dan tampilan yang responsif."
+      },
+      promotion: {
+        title: "Konten Promosi",
+        icon: "fa-images",
+        description: "Contoh konsep materi promosi visual untuk membantu menyampaikan informasi produk dan layanan."
+      },
+      brand: {
+        title: "Strategi Brand",
+        icon: "fa-chart-column",
+        description: "Konsep pengembangan identitas dan komunikasi brand agar pesan bisnis dapat disampaikan dengan lebih konsisten."
+      }
+    };
+
+    document.querySelectorAll("[data-project]").forEach(button => {
+      button.addEventListener("click", () => {
+        const data = projectData[button.dataset.project];
+
+        document.getElementById("detailIcon").className = "fas " + data.icon;
+        document.getElementById("detailTitle").textContent = data.title;
+        document.getElementById("detailDescription").textContent = data.description;
+
+        openModal("detailModal");
+      });
+    });
+
+    /* =====================================
+       ANIMATED COUNTER
+    ===================================== */
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+        const target = Number(element.dataset.count);
+        const duration = 1300;
+        const startTime = performance.now();
+
+        function updateCounter(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          element.textContent = Math.floor(target * eased);
+
+          if (progress < 1) requestAnimationFrame(updateCounter);
+        }
+
+        requestAnimationFrame(updateCounter);
+        counterObserver.unobserve(element);
+      });
+    }, { threshold: .5 });
+
+    document.querySelectorAll("[data-count]").forEach(counter => {
+      counterObserver.observe(counter);
+    });
+
+    /* =====================================
+       TESTIMONIAL SLIDER
+    ===================================== */
+
+    const testimonials = [
+      {
+        text: "Komunikasi yang baik dan konsep yang menarik menjadi bagian penting dalam pengalaman bekerja sama.",
+        name: "J***l",
+        role: "pelanggan01"
+      },
+      {
+        text: "Tampilan dan pendekatan pelayanan yang sederhana membuat informasi bisnis lebih mudah dipahami.",
+        name: "A**t",
+        role: "pelanggan02"
+      },
+      {
+        text: "Konsep yang terstruktur dapat membantu bisnis menyampaikan informasi dengan lebih jelas.",
+        name: "F*****n",
+        role: "pelanggan03"
+      }
+    ];
+
+    let testimonialIndex = 0;
+
+    function renderTestimonial() {
+      const item = testimonials[testimonialIndex];
+
+      document.getElementById("testimonialText").textContent = '"' + item.text + '"';
+      document.getElementById("testimonialAuthor").innerHTML =
+        item.name + "<small>" + item.role + "</small>";
+    }
+
+    function changeTestimonial(direction) {
+      testimonialIndex =
+        (testimonialIndex + direction + testimonials.length) % testimonials.length;
+
+      renderTestimonial();
+    }
+
+    document.getElementById("prevTestimonial").addEventListener("click", () => {
+      changeTestimonial(-1);
+    });
+
+    document.getElementById("nextTestimonial").addEventListener("click", () => {
+      changeTestimonial(1);
+    });
+
+    /* =====================================
+       FAQ ACCORDION
+    ===================================== */
+
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const current = button.closest(".faq-item");
+        const isOpen = current.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach(item => {
+          item.classList.remove("open");
+          item.querySelector(".faq-answer").style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          current.classList.add("open");
+          const answer = current.querySelector(".faq-answer");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    /* =====================================
+       CONTACT FORM TO WHATSAPP
+    ===================================== */
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !subject || !message) {
+        showToast("Lengkapi semua kolom terlebih dahulu.");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("Format email belum benar.");
+        return;
+      }
+
+      if (CONFIG.whatsapp === "6285811570814") {
+        showToast("Ganti nomor WhatsApp pada konfigurasi terlebih dahulu.");
+        return;
+      }
+
+      const text =
+        "Halo GENZ-W, saya ingin menghubungi Anda.%0A%0A" +
+        "Nama: " + encodeURIComponent(name) + "%0A" +
+        "Email: " + encodeURIComponent(email) + "%0A" +
+        "Keperluan: " + encodeURIComponent(subject) + "%0A" +
+        "Pesan: " + encodeURIComponent(message);
+
+      const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + text;
+
+      window.open(url, "_blank", "noopener");
+      showToast("Pesan WhatsApp telah disiapkan.");
+      event.target.reset();
+    });
+
+    /* =====================================
+       FLOATING WHATSAPP
+    ===================================== */
+
+    document.getElementById("floatingWA").addEventListener("click", event => {
+      if (CONFIG.whatsapp === "6281234567890") {
+        event.preventDefault();
+        showToast("Atur nomor WhatsApp bisnis terlebih dahulu.");
+        return;
+      }
+
+      event.currentTarget.href = "https://wa.me/" + CONFIG.whatsapp;
+    });
+
+    /* =====================================
+       PRIVACY MODAL
+    ===================================== */
+
+    document.getElementById("privacyLink").addEventListener("click", event => {
+      event.preventDefault();
+      openModal("privacyModal");
+    });
+
+    /* =====================================
+       FOOTER YEAR
+    ===================================== */
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
