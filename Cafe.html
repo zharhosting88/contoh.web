@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211711">
+<meta name="description" content="ZharCoffe - Nikmati kopi pilihan dengan suasana nyaman dan rasa istimewa.">
+<meta property="og:title" content="ZharCoffe | Coffee & Good Vibes">
+<meta property="og:description" content="Tempat terbaik untuk menikmati kopi dan cerita.">
+<title>ZharCoffe | Coffee & Good Vibes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --bg:#211711;
+  --bg2:#2c2019;
+  --card:#34251c;
+  --cream:#f7efe5;
+  --muted:#b9a99b;
+  --gold:#d6a56c;
+  --gold2:#b77b43;
+  --white:#fffaf4;
+  --border:rgba(255,255,255,.09);
+  --shadow:0 18px 50px rgba(0,0,0,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--cream);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1150px,90%);margin:auto}
+.section{padding:100px 0}
+.section-head{text-align:center;margin-bottom:48px}
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:700;
+}
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,48px);
+  margin:12px 0;
+}
+.section-head p{color:var(--muted);max-width:550px;margin:auto;line-height:1.8}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 22px;border:0;border-radius:8px;
+  background:var(--gold);color:#24170f;font-weight:800;
+  transition:.3s;
+}
+.btn:hover{background:#edc18f;transform:translateY(-3px)}
+.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:#24170f}
+.topbar{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(33,23,17,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:76px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:'Playfair Display',serif;font-size:25px;font-weight:800}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:15px}
+.cart-button{
+  border:1px solid var(--border);background:var(--card);color:var(--cream);
+  padding:11px 15px;border-radius:8px;position:relative;
+}
+.cart-count{
+  position:absolute;top:-8px;right:-8px;background:var(--gold);
+  color:#211711;border-radius:50%;font-size:10px;width:19px;height:19px;
+  display:grid;place-items:center;font-weight:800;
+}
+.menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:23px}
+.hero{
+  min-height:760px;padding:150px 0 90px;
+  display:flex;align-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,rgba(20,13,9,.96),rgba(20,13,9,.72),rgba(20,13,9,.25)),
+  url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:680px;position:relative;z-index:2}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,7vw,82px);line-height:1.08;margin:18px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d0c1b4;line-height:1.9;max-width:530px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{display:flex;gap:25px;margin-top:45px;flex-wrap:wrap}
+.hero-note div{display:flex;align-items:center;gap:10px;color:#e5d7ca;font-size:13px}
+.hero-note i{color:var(--gold)}
+.hero-decoration{
+  position:absolute;right:8%;bottom:12%;font-size:180px;
+  color:rgba(214,165,108,.12);transform:rotate(-15deg);
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-images{position:relative;padding:0 30px 35px 0}
+.about-images img{width:100%;height:430px;object-fit:cover;border-radius:14px}
+.about-small{
+  position:absolute;right:0;bottom:0;width:45%;height:190px;
+  object-fit:cover;border:8px solid var(--bg);
+}
+.about-content h2{
+  font-family:'Playfair Display',serif;font-size:43px;margin:14px 0 20px;
+}
+.about-content p{color:var(--muted);line-height:1.9;margin-bottom:17px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+.feature{display:flex;gap:12px;align-items:center}
+.feature i{color:var(--gold);font-size:20px}
+.feature span{font-size:13px;font-weight:700}
+.menu-section{background:var(--bg2)}
+.menu-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.search-box{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  display:flex;align-items:center;gap:10px;padding:0 15px;
+}
+.search-box i{color:var(--gold)}
+.search-box input{background:none;border:0;outline:0;color:var(--cream);padding:13px 0;width:190px}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:35px}
+.filter{
+  background:transparent;color:var(--muted);border:1px solid var(--border);
+  border-radius:30px;padding:10px 19px;font-size:13px;
+}
+.filter.active,.filter:hover{background:var(--gold);color:#211711;border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.menu-card{
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  overflow:hidden;transition:.35s;
+}
+.menu-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.menu-img{height:220px;position:relative;overflow:hidden}
+.menu-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.menu-card:hover .menu-img img{transform:scale(1.08)}
+.menu-tag{
+  position:absolute;top:13px;left:13px;background:var(--gold);
+  color:#211711;padding:6px 11px;border-radius:5px;font-size:10px;font-weight:800;
+}
+.menu-info{padding:20px}
+.menu-info h3{font-family:'Playfair Display',serif;font-size:21px}
+.menu-info p{font-size:12px;color:var(--muted);line-height:1.7;margin:9px 0 18px}
+.menu-bottom{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--gold);font-weight:800;font-size:17px}
+.add-btn{
+  width:38px;height:38px;border:0;border-radius:8px;
+  background:var(--gold);color:#211711;font-size:16px;
+}
+.add-btn:hover{background:#edc18f}
+.empty-menu{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.promo{
+  background:linear-gradient(90deg,rgba(25,16,11,.95),rgba(25,16,11,.6)),
+  url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80') center/cover;
+  padding:70px 0;text-align:center;
+}
+.promo h2{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,46px);margin:12px 0}
+.promo p{color:#d4c3b4;margin-bottom:25px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:10px;transition:.4s}
+.gallery-grid img:hover{transform:scale(1.03);filter:brightness(1.15)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:var(--card);padding:27px;border-radius:12px;border:1px solid var(--border)}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:15px}
+.review p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
+.review strong{font-size:14px}
+.review small{display:block;color:var(--gold);margin-top:5px}
+.reservation{background:var(--bg2)}
+.reservation-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.reservation-info h2{font-family:'Playfair Display',serif;font-size:43px;margin:15px 0}
+.reservation-info p{color:var(--muted);line-height:1.9}
+.contact-points{margin-top:28px;display:grid;gap:17px}
+.contact-points div{display:flex;gap:13px;align-items:center}
+.contact-points i{color:var(--gold);width:20px}
+.reservation-form{
+  background:var(--card);padding:30px;border-radius:13px;border:1px solid var(--border);
+}
+.reservation-form h3{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-group{display:grid;gap:8px;margin-bottom:16px}
+.form-group label{font-size:12px;color:var(--muted)}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:#241a14;border:1px solid var(--border);
+  border-radius:7px;padding:13px;color:var(--cream);outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group select option{background:var(--bg)}
+.form-group textarea{resize:vertical;min-height:85px}
+.faq-list{max-width:800px;margin:auto;display:grid;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.faq-question{
+  padding:18px 20px;display:flex;justify-content:space-between;
+  align-items:center;cursor:pointer;font-weight:700;font-size:14px;
+}
+.faq-question i{color:var(--gold);transition:.3s}
+.faq-answer{max-height:0;overflow:hidden;transition:.3s;padding:0 20px}
+.faq-answer p{color:var(--muted);line-height:1.8;font-size:13px;padding-bottom:18px}
+.faq-item.open .faq-answer{max-height:150px}
+.faq-item.open .faq-question i{transform:rotate(45deg)}
+.footer{background:#160f0b;padding:65px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
+.footer p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}
+.footer h4{margin-bottom:18px}
+.footer-links{display:grid;gap:12px}
+.footer-links a{font-size:13px;color:var(--muted)}
+.footer-links a:hover{color:var(--gold)}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:37px;height:37px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.copyright{border-top:1px solid var(--border);margin-top:45px;padding-top:22px;text-align:center;color:var(--muted);font-size:12px}
+.floating-wa{
+  position:fixed;right:22px;bottom:22px;width:55px;height:55px;
+  background:#25d366;color:white;border-radius:50%;display:grid;
+  place-items:center;font-size:26px;z-index:900;box-shadow:0 8px 25px #0005;
+}
+.overlay{
+  position:fixed;inset:0;background:#0009;z-index:1100;
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.overlay.show{opacity:1;visibility:visible}
+.cart-panel{
+  position:fixed;top:0;right:-450px;width:min(420px,100%);
+  height:100dvh;background:var(--bg2);z-index:1200;
+  padding:25px;transition:.35s;display:flex;flex-direction:column;
+}
+.cart-panel.show{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.cart-header h3{font-family:'Playfair Display',serif;font-size:25px}
+.close-cart{background:none;border:0;color:var(--cream);font-size:24px}
+.cart-items{flex:1;overflow:auto;padding:15px 0}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.cart-item h4{font-size:14px}
+.cart-item small{color:var(--gold)}
+.quantity{display:flex;align-items:center;gap:9px;margin-top:8px}
+.quantity button{width:25px;height:25px;border:0;border-radius:5px;background:var(--card);color:var(--cream)}
+.remove-item{background:none;border:0;color:#df7770}
+.cart-footer{border-top:1px solid var(--border);padding-top:18px}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:18px;font-weight:800}
+.cart-total span:last-child{color:var(--gold)}
+.cart-empty{text-align:center;color:var(--muted);padding:45px 0}
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);
+  background:var(--cream);color:#211711;padding:12px 20px;border-radius:8px;
+  font-size:13px;font-weight:700;opacity:0;visibility:hidden;transition:.3s;z-index:1500;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+ .nav-links{gap:17px}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{gap:35px}
+}
+@media(max-width:700px){
+ .section{padding:75px 0}
+ .nav{height:68px}
+ .menu-toggle{display:block}
+ .nav-links{
+   position:absolute;top:68px;left:0;width:100%;padding:20px 5%;
+   background:var(--bg2);display:none;flex-direction:column;align-items:flex-start;
+   border-bottom:1px solid var(--border);
+ }
+ .nav-links.show{display:flex}
+ .nav-links a{padding:7px 0}
+ .nav-actions .btn{display:none}
+ .hero{min-height:690px;padding:130px 0 70px;background-position:60% center}
+ .hero-decoration{font-size:100px;right:3%}
+ .about-grid,.reservation-grid{grid-template-columns:1fr}
+ .about-images img{height:330px}
+ .about-content h2,.reservation-info h2{font-size:35px}
+ .menu-grid{gap:13px}
+ .menu-img{height:155px}
+ .menu-info{padding:14px}
+ .menu-info h3{font-size:17px}
+ .menu-info p{font-size:11px}
+ .price{font-size:14px}
+ .add-btn{width:33px;height:33px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid img{height:160px}
+ .testimonial-grid{grid-template-columns:1fr}
+ .reservation-form{padding:20px}
+ .footer-grid{gap:25px}
+}
+@media(max-width:420px){
+ .menu-grid{grid-template-columns:1fr 1fr}
+ .menu-img{height:130px}
+ .menu-info h3{font-size:15px}
+ .menu-info p{font-size:10px}
+ .form-grid{grid-template-columns:1fr}
+ .hero-note{gap:14px}
+ .hero-note div{font-size:11px}
+ .features{gap:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="container nav">
+    <a href="#home" class="logo">Zhar<span>Coffe.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#reservation">Reservasi</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="cart-button" onclick="openCart()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#menu" class="btn">Pesan Sekarang</a>
+      <button class="menu-toggle" onclick="toggleNav()">
+        <i class="fa-solid fa-bars" id="menuIcon"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content reveal">
+      <span class="eyebrow">Coffee • Comfort • Connection</span>
+      <h1>Awali Hari dengan <span>Secangkir</span> Kebahagiaan.</h1>
+      <p>
+        Lebih dari sekadar kopi. ZharCoffe hadir untuk menemani setiap cerita,
+        menciptakan suasana nyaman, dan menyajikan rasa yang selalu dirindukan.
+      </p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn">Jelajahi Menu <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#about" class="btn btn-outline">Tentang Kami</a>
+      </div>
+      <div class="hero-note">
+        <div><i class="fa-solid fa-mug-hot"></i> Freshly Brewed</div>
+        <div><i class="fa-solid fa-leaf"></i> Selected Beans</div>
+        <div><i class="fa-solid fa-heart"></i> Made With Love</div>
+      </div>
+    </div>
+  </div>
+  <i class="fa-solid fa-mug-hot hero-decoration"></i>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-images reveal">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="Suasana kedai kopi">
+      <img class="about-small" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=85" alt="Interior cafe">
+    </div>
+    <div class="about-content reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>Tempat Nyaman untuk Setiap Cerita.</h2>
+      <p>
+        ZharCoffe adalah tempat untuk menikmati momen sederhana dengan
+        secangkir kopi berkualitas. Kami percaya setiap cangkir punya cerita
+        dan setiap kunjungan punya kesan tersendiri.
+      </p>
+      <p>
+        Dari biji kopi pilihan hingga pelayanan hangat, kami berusaha
+        memberikan pengalaman terbaik untuk setiap pelanggan.
+      </p>
+      <div class="features">
+        <div class="feature"><i class="fa-solid fa-seedling"></i><span>Biji Kopi Pilihan</span></div>
+        <div class="feature"><i class="fa-solid fa-mug-hot"></i><span>Freshly Brewed</span></div>
+        <div class="feature"><i class="fa-solid fa-wifi"></i><span>Free Wi-Fi</span></div>
+        <div class="feature"><i class="fa-solid fa-couch"></i><span>Tempat Nyaman</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Special Menu</span>
+      <h2>Temukan Favoritmu</h2>
+      <p>Pilihan minuman dan makanan yang dibuat untuk menemani harimu.</p>
+    </div>
+
+    <div class="menu-tools reveal">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="menuSearch" type="search" placeholder="Cari menu..." oninput="renderMenu()">
+      </div>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter active" onclick="setCategory('Semua',this)">Semua</button>
+      <button class="filter" onclick="setCategory('Coffee',this)">Coffee</button>
+      <button class="filter" onclick="setCategory('Non Coffee',this)">Non Coffee</button>
+      <button class="filter" onclick="setCategory('Food',this)">Food</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="container reveal">
+    <span class="eyebrow">Good Coffee, Good Mood</span>
+    <h2>Satu Cangkir, Banyak Cerita.</h2>
+    <p>Nikmati waktu terbaikmu bersama ZharCoffe.</p>
+    <a href="#menu" class="btn">Lihat Menu Kami</a>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Gallery</span>
+      <h2>Suasana ZharCoffe</h2>
+      <p>Tempat untuk menikmati kopi, bekerja, dan berbagi cerita.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Kopi">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=600&q=80" alt="Interior cafe">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Coffee">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80" alt="Cafe">
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Customer Stories</span>
+      <h2>Apa Kata Mereka?</h2>
+      <p>Contoh tampilan ulasan pelanggan untuk demo website.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Tempatnya nyaman, cocok buat santai atau ngerjain tugas. Kopinya juga enak!"</p>
+        <strong>Andi Pratama</strong><small>Customer</small>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Pelayanannya ramah dan pilihan menunya menarik. Bakal mampir lagi."</p>
+        <strong>Nadia Putri</strong><small>Customer</small>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Suasananya hangat, cocok buat ngobrol bareng teman sambil ngopi."</p>
+        <strong>Rizky Maulana</strong><small>Customer</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reservation" id="reservation">
+  <div class="container reservation-grid">
+    <div class="reservation-info reveal">
+      <span class="eyebrow">Make A Reservation</span>
+      <h2>Siapkan Momen Spesialmu.</h2>
+      <p>
+        Ingin datang bersama teman, keluarga, atau rekan kerja?
+        Hubungi kami untuk melakukan reservasi meja.
+      </p>
+      <div class="contact-points">
+        <div><i class="fa-solid fa-location-dot"></i><span>Alamat kedai, Jakarta Barat</span></div>
+        <div><i class="fa-solid fa-clock"></i><span>Setiap hari, 09.00 – 22.00</span></div>
+        <div><i class="fa-solid fa-phone"></i><span>Hubungi kami melalui WhatsApp</span></div>
+      </div>
+    </div>
+
+    <form class="reservation-form reveal" onsubmit="sendReservation(event)">
+      <h3>Form Reservasi</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input id="resName" required placeholder="Nama kamu">
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input id="resPhone" required type="tel" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input id="resDate" required type="date">
+        </div>
+        <div class="form-group">
+          <label>Jumlah Orang</label>
+          <select id="resPeople">
+            <option>1 Orang</option><option>2 Orang</option>
+            <option>3 Orang</option><option>4 Orang</option>
+            <option>5 Orang</option><option>Lebih dari 5 Orang</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan Tambahan</label>
+        <textarea id="resNote" placeholder="Permintaan khusus (opsional)"></textarea>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Kirim Reservasi <i class="fa-brands fa-whatsapp"></i></button>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2>Pertanyaan Umum</h2>
+      <p>Informasi yang sering ditanyakan pelanggan.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Apakah bisa pesan secara online? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Bisa. Pilih menu favoritmu, masukkan ke keranjang, lalu lanjutkan pesanan melalui WhatsApp.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Apakah tersedia tempat untuk bekerja? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Tersedia area duduk nyaman yang cocok untuk bekerja, belajar, maupun bersantai.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Bagaimana cara melakukan reservasi? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Isi formulir reservasi pada halaman ini. Detail reservasi akan diteruskan ke WhatsApp.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Apakah menu bisa berubah? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer"><p>Menu dan harga dapat disesuaikan dengan ketersediaan produk dan kebijakan kedai.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">Zhar<span>Coffe.</span></a>
+        <p>Tempat terbaik untuk menikmati kopi pilihan, suasana nyaman, dan cerita yang tidak terlupakan.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <div class="footer-links">
+          <a href="#menu">Coffee</a><a href="#menu">Non Coffee</a>
+          <a href="#menu">Food</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="#about">Tentang Kami</a><a href="#gallery">Galeri</a>
+          <a href="#reservation">Reservasi</a><a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <div class="footer-links">
+          <a href="#contact"><i class="fa-solid fa-location-dot"></i> Jakarta Barat</a>
+          <a href="#contact"><i class="fa-solid fa-clock"></i> 09.00 – 22.00</a>
+          <a href="#" onclick="openWhatsApp('Halo ZharCoffe!')"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year"></span> ZharCoffe. All Rights Reserved. Crafted with care.
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="floating-wa" onclick="openWhatsApp('Halo ZharCoffe! Saya ingin bertanya.')">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Keranjang Saya</h3>
+    <button class="close-cart" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">Rp0</span></div>
+    <button class="btn" style="width:100%" onclick="checkout()">Checkout WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== KONFIGURASI ====================
+// Ganti dengan nomor WhatsApp bisnis kamu.
+// Gunakan format 62, tanpa +, spasi, atau tanda hubung.
+const WHATSAPP_NUMBER = "6285811570814";
+
+// ==================== DATA MENU ====================
+const menus = [
+ {id:1,name:"Espresso",category:"Coffee",price:18000,tag:"Classic",desc:"Kopi espresso dengan karakter rasa kuat.",image:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Cappuccino",category:"Coffee",price:25000,tag:"Favorite",desc:"Perpaduan espresso, susu, dan foam lembut.",image:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"Cafe Latte",category:"Coffee",price:27000,tag:"Popular",desc:"Kopi susu creamy dengan rasa seimbang.",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Caramel Macchiato",category:"Coffee",price:30000,tag:"Special",desc:"Kopi dengan sentuhan manis karamel.",image:"https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"Americano",category:"Coffee",price:22000,tag:"Classic",desc:"Espresso dengan air untuk rasa ringan.",image:"https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"Mocha",category:"Coffee",price:29000,tag:"Sweet",desc:"Kombinasi kopi, susu, dan cokelat.",image:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80"},
+ {id:7,name:"Matcha Latte",category:"Non Coffee",price:28000,tag:"Favorite",desc:"Matcha pilihan dengan susu creamy.",image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80"},
+ {id:8,name:"Chocolate",category:"Non Coffee",price:25000,tag:"Sweet",desc:"Cokelat nikmat untuk menemani harimu.",image:"https://images.unsplash.com/photo-1542990253-0b8be9c4e7c9?auto=format&fit=crop&w=700&q=80"},
+ {id:9,name:"Iced Tea",category:"Non Coffee",price:15000,tag:"Fresh",desc:"Teh segar dengan sensasi menyegarkan.",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"},
+ {id:10,name:"Butter Croissant",category:"Food",price:22000,tag:"Bakery",desc:"Pastry renyah dengan aroma butter.",image:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"},
+ {id:11,name:"French Fries",category:"Food",price:20000,tag:"Snack",desc:"Kentang goreng renyah dan gurih.",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"},
+ {id:12,name:"Chicken Sandwich",category:"Food",price:32000,tag:"Meal",desc:"Sandwich isi ayam dengan sayuran segar.",image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"}
+];
+
+let selectedCategory = "Semua";
+let cart = [];
+
+// ==================== FORMAT RUPIAH ====================
+function rupiah(number){
+ return new Intl.NumberFormat("id-ID",{
+  style:"currency",currency:"IDR",maximumFractionDigits:0
+ }).format(number);
+}
+
+// ==================== TAMPILKAN MENU ====================
+function renderMenu(){
+ const grid = document.getElementById("menuGrid");
+ const keyword = document.getElementById("menuSearch").value.toLowerCase();
+
+ const filtered = menus.filter(item=>{
+  const categoryMatch = selectedCategory === "Semua" || item.category === selectedCategory;
+  const searchMatch = item.name.toLowerCase().includes(keyword);
+  return categoryMatch && searchMatch;
+ });
+
+ if(!filtered.length){
+  grid.innerHTML = '<div class="empty-menu">Menu tidak ditemukan.</div>';
+  return;
+ }
+
+ grid.innerHTML = filtered.map(item=>`
+  <article class="menu-card">
+   <div class="menu-img">
+    <img src="${item.image}" alt="${item.name}" loading="lazy">
+    <span class="menu-tag">${item.tag}</span>
+   </div>
+   <div class="menu-info">
+    <h3>${item.name}</h3>
+    <p>${item.desc}</p>
+    <div class="menu-bottom">
+     <span class="price">${rupiah(item.price)}</span>
+     <button class="add-btn" onclick="addToCart(${item.id})" aria-label="Tambah ${item.name}">
+      <i class="fa-solid fa-plus"></i>
+     </button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function setCategory(category,button){
+ selectedCategory = category;
+ document.querySelectorAll(".filter").forEach(btn=>btn.classList.remove("active"));
+ button.classList.add("active");
+ renderMenu();
+}
+
+// ==================== KERANJANG ====================
+function addToCart(id){
+ const product = menus.find(item=>item.id===id);
+ const existing = cart.find(item=>item.id===id);
+
+ if(existing) existing.qty++;
+ else cart.push({...product,qty:1});
+
+ updateCart();
+ showToast(product.name+" ditambahkan ke keranjang");
+}
+
+function updateCart(){
+ const count = cart.reduce((sum,item)=>sum+item.qty,0);
+ const total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+ document.getElementById("cartCount").textContent = count;
+ document.getElementById("cartTotal").textContent = rupiah(total);
+
+ const container = document.getElementById("cartItems");
+
+ if(cart.length===0){
+  container.innerHTML='<div class="cart-empty"><i class="fa-solid fa-basket-shopping" style="font-size:35px;margin-bottom:15px"></i><p>Keranjang masih kosong.</p></div>';
+  return;
+ }
+
+ container.innerHTML=cart.map(item=>`
+  <div class="cart-item">
+   <div>
+    <h4>${item.name}</h4>
+    <small>${rupiah(item.price)}</small>
+    <div class="quantity">
+     <button onclick="changeQty(${item.id},-1)">-</button>
+     <span>${item.qty}</span>
+     <button onclick="changeQty(${item.id},1)">+</button>
+    </div>
+   </div>
+   <button class="remove-item" onclick="removeItem(${item.id})">
+    <i class="fa-solid fa-trash"></i>
+   </button>
+  </div>
+ `).join("");
+}
+
+function changeQty(id,amount){
+ const item=cart.find(product=>product.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(product=>product.id!==id);
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(item=>item.id!==id);
+ updateCart();
+}
+
+function openCart(){
+ document.getElementById("cartPanel").classList.add("show");
+ document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart(){
+ document.getElementById("cartPanel").classList.remove("show");
+ document.getElementById("overlay").classList.remove("show");
+}
+
+// ==================== WHATSAPP ====================
+function openWhatsApp(message){
+ if(WHATSAPP_NUMBER.includes("x")){
+  showToast("Atur nomor WhatsApp terlebih dahulu!");
+  return;
+ }
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function checkout(){
+ if(cart.length===0){
+  showToast("Keranjang masih kosong!");
+  return;
+ }
+
+ let message="Halo ZharCoffe! Saya ingin memesan:\n\n";
+ cart.forEach(item=>{
+  message+=item.name+" x"+item.qty+" = "+rupiah(item.price*item.qty)+"\n";
+ });
+ const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+ message+="\nTotal: "+rupiah(total);
+ message+="\n\nMohon konfirmasi pesanan saya. Terima kasih!";
+
+ openWhatsApp(message);
+}
+
+// ==================== RESERVASI ====================
+function sendReservation(event){
+ event.preventDefault();
+
+ const name=document.getElementById("resName").value;
+ const phone=document.getElementById("resPhone").value;
+ const date=document.getElementById("resDate").value;
+ const people=document.getElementById("resPeople").value;
+ const note=document.getElementById("resNote").value;
+
+ const message=
+  "Halo ZharCoffe! Saya ingin reservasi meja.\n\n"+
+  "Nama: "+name+"\n"+
+  "WhatsApp: "+phone+"\n"+
+  "Tanggal: "+date+"\n"+
+  "Jumlah: "+people+"\n"+
+  "Catatan: "+(note||"-");
+
+ openWhatsApp(message);
+}
+
+// ==================== NAVIGASI ====================
+function toggleNav(){
+ const nav=document.getElementById("navLinks");
+ nav.classList.toggle("show");
+ document.getElementById("menuIcon").className=
+  nav.classList.contains("show")?"fa-solid fa-xmark":"fa-solid fa-bars";
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("show");
+  document.getElementById("menuIcon").className="fa-solid fa-bars";
+ });
+});
+
+// ==================== FAQ ====================
+function toggleFaq(element){
+ element.parentElement.classList.toggle("open");
+}
+
+// ==================== TOAST ====================
+let toastTimeout;
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimeout);
+ toastTimeout=setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+// ==================== ANIMASI SCROLL ====================
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
+
+// ==================== TANGGAL ====================
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("resDate").min=new Date().toISOString().split("T")[0];
+
+// ==================== INIT ====================
+renderMenu();
+updateCart();
+</script>
+</body>
+</html>
